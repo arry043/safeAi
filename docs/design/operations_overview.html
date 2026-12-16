@@ -1,0 +1,755 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse — Operations Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4F46E5',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#4338CA',
+        'on-primary-hover': '#FFFFFF',
+        'primary-active': '#3730A3',
+        'on-primary-active': '#FFFFFF',
+        'primary-container': '#EEF2FF',
+        'on-primary-container': '#3730A3',
+        'primary-subtle': '#F5F5FF',
+        'on-primary-subtle': '#3730A3',
+        'surface': '#F8FAFC',
+        'on-surface': '#0F172A',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1E293B',
+        'surface-muted': '#F1F5F9',
+        'on-surface-muted': '#475569',
+        'text-secondary': '#475569',
+        'text-muted': '#64748B',
+        'outline': '#E2E8F0',
+        'outline-subtle': '#F1F5F9',
+        'outline-strong': '#CBD5E1',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#F0FDF4',
+        'on-success-container': '#15803D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#B45309',
+        'critical': '#B91C1C',
+        'on-critical': '#FFFFFF',
+        'critical-container': '#FEF2F2',
+        'on-critical-container': '#B91C1C',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1D4ED8',
+        'chart-indigo': '#4F46E5',
+        'chart-blue': '#2563EB',
+        'chart-teal': '#0D9488',
+        'chart-amber': '#D97706',
+        'chart-rose': '#E11D48',
+        'chart-purple': '#9333EA',
+        'chart-cyan': '#0891B2',
+        'chart-slate': '#64748B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'space-1': '4px',
+        'space-2': '8px',
+        'space-3': '12px',
+        'space-4': '16px',
+        'space-5': '20px',
+        'space-6': '24px',
+        'space-8': '32px',
+        'space-10': '40px',
+        'space-12': '48px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'kpi': ['"Inter"', 'sans-serif'],
+        'section': ['"Inter"', 'sans-serif'],
+        'card': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'table': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'page-title': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'kpi-value': ['32px', { lineHeight: '40px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'section-heading': ['18px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'card-heading': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'table-cell': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'micro': '120ms',
+        'standard': '180ms',
+        'drawer-enter': '250ms',
+      },
+      transitionDelay: {
+        'micro': '0ms',
+        'standard': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'micro': 'ease-out',
+        'standard': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar -->
+    <aside class="w-[228px] shrink-0 min-h-[1024px] bg-surface-card border-r border-outline flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-space-6 p-space-4">
+        <!-- Brand Mark & Wordmark -->
+        <div class="flex items-center justify-between px-space-2 pt-space-1">
+          <a href="#overview" class="flex items-center gap-space-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true" class="shrink-0">
+              <rect width="28" height="28" rx="7" fill="#4F46E5"></rect>
+              <path d="M6 15.5H9.5L11.8 10L15.2 19L17.8 13L19.5 15.5H22" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span data-design-text-token="card-heading" class="font-card text-card-heading text-on-surface font-semibold leading-none">Pulse</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted mt-0.5">Ops intelligence</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Primary navigation" class="flex flex-col gap-space-1">
+          <a href="#overview" aria-current="page" class="flex items-center justify-between px-space-3 py-space-2 rounded bg-primary-container text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro">
+            <span class="flex items-center gap-space-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Overview</span>
+            </span>
+          </a>
+          <a href="#services" class="flex items-center justify-between px-space-3 py-space-2 rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro">
+            <span class="flex items-center gap-space-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dns</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Services</span>
+            </span>
+          </a>
+          <a href="#needs-attention" class="flex items-center justify-between px-space-3 py-space-2 rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro">
+            <span class="flex items-center gap-space-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error_outline</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Needs Attention</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-space-2 py-0.5 rounded-full bg-primary-container text-on-primary-container tabular-nums">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">7</span>
+            </span>
+          </a>
+          <a href="#data-quality" class="flex items-center justify-between px-space-3 py-space-2 rounded text-text-secondary hover:bg-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro">
+            <span class="flex items-center gap-space-3">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">database</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Data Quality</span>
+            </span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Dataset Context Block -->
+      <div class="p-space-4 border-t border-outline-subtle flex flex-col gap-space-3">
+        <div class="bg-surface rounded p-space-3 border border-outline flex flex-col gap-space-1">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Dataset</span>
+            <span class="material-symbols-outlined text-[16px] text-text-muted" aria-hidden="true">inventory_2</span>
+          </div>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">October 2026</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">30 days · 8 services</span>
+        </div>
+        <button type="button" class="flex items-center justify-between px-space-2 py-space-1 rounded text-text-muted hover:text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Collapse sidebar</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">keyboard_double_arrow_left</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface-card border-b border-outline px-space-6 flex items-center justify-between gap-space-4 shrink-0">
+        <div class="flex items-center gap-space-3">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-space-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Overview</span>
+            <span class="text-text-muted" aria-hidden="true">/</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-text-secondary">All services</span>
+          </nav>
+          <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-surface-muted text-on-surface-muted border border-outline">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Snapshot: Oct 1–30, 2026</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-space-2">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-space-2 px-space-3 py-space-2 rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+            <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">share</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Share</span>
+          </button>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-space-2 px-space-3 py-space-2 rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+            <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">download</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">Export CSV</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-space-6 flex flex-col gap-space-5 max-w-[1440px] w-full mx-auto">
+
+        <!-- Page Header + Filter Toolbar -->
+        <section class="flex flex-col gap-space-4">
+          <div class="flex flex-col gap-space-1">
+            <h1 data-design-text-token="page-title" class="font-title text-page-title text-on-surface">Service overview</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+              Monitor traffic, reliability and spend across your services. Latest observation: October 30, 2026.
+            </p>
+          </div>
+
+          <!-- Filter Toolbar -->
+          <div class="bg-surface-card border border-outline rounded-lg p-space-3 flex flex-wrap items-center justify-between gap-space-3">
+            <div class="flex flex-wrap items-center gap-space-2">
+              <!-- Service Search -->
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-text-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input type="search" aria-label="Search services" placeholder="Search services..." class="pl-9 pr-space-3 py-space-2 w-52 rounded border border-outline-strong bg-surface-card text-body-md text-on-surface placeholder:text-text-muted focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+              </div>
+
+              <!-- Service Selector Dropdown -->
+              <div class="relative">
+                <select aria-label="Select service" class="pl-space-3 pr-space-8 py-space-2 rounded border border-outline-strong bg-surface-card text-label-md font-label text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer">
+                  <option value="all" selected>All services (8)</option>
+                  <option value="auth-api">auth-api</option>
+                  <option value="payments-api">payments-api</option>
+                  <option value="search">search</option>
+                  <option value="notifications">notifications</option>
+                  <option value="reports">reports</option>
+                  <option value="media-resize">media-resize</option>
+                  <option value="ledger">ledger</option>
+                  <option value="web-gateway">web-gateway</option>
+                </select>
+              </div>
+
+              <!-- Date Range Selector -->
+              <button type="button" class="inline-flex items-center gap-space-2 px-space-3 py-space-2 rounded border border-outline-strong bg-surface-card text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                <span class="material-symbols-outlined text-[16px] text-text-secondary" aria-hidden="true">date_range</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Oct 1 – Oct 30, 2026</span>
+              </button>
+
+              <!-- Quick Date Presets -->
+              <div role="group" aria-label="Date presets" class="inline-flex items-center gap-space-1 p-space-1 rounded bg-surface-muted border border-outline">
+                <button type="button" class="px-space-2 py-space-1 rounded-sm text-text-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Last 7 days</span>
+                </button>
+                <button type="button" class="px-space-2 py-space-1 rounded-sm text-text-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Last 14 days</span>
+                </button>
+                <button type="button" aria-pressed="true" class="px-space-2 py-space-1 rounded-sm bg-surface-card text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Full period</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded text-text-secondary hover:text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">restart_alt</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Reset filters</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- KPI Summary Cards (3 columns) -->
+        <section aria-label="Headline metrics" class="grid grid-cols-1 md:grid-cols-3 gap-space-4 items-stretch">
+          <!-- KPI 1: Total Requests -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-space-5 flex flex-col justify-between gap-space-3">
+            <header class="flex items-center justify-between gap-space-2">
+              <h2 data-design-text-token="card-heading" class="font-card text-card-heading text-text-secondary">Total requests</h2>
+              <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">monitoring</span>
+            </header>
+            <div class="flex items-end justify-between gap-space-4">
+              <div class="flex flex-col gap-space-1">
+                <p data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">44,229,319</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">239 of 240 service-days reported</p>
+              </div>
+              <svg width="88" height="32" viewBox="0 0 88 32" fill="none" aria-hidden="true" class="shrink-0">
+                <path d="M2 22L12 19L22 21L32 16L42 18L52 14L62 15L72 11L86 12" stroke="#4F46E5" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 2: Error Rate -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-space-5 flex flex-col justify-between gap-space-3">
+            <header class="flex items-center justify-between gap-space-2">
+              <div class="flex items-center gap-space-1">
+                <h2 data-design-text-token="card-heading" class="font-card text-card-heading text-text-secondary">Error rate</h2>
+                <button type="button" title="Total errors divided by total requests." aria-label="Error rate calculation: Total errors divided by total requests" class="text-text-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-full inline-flex items-center">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">info</span>
+                </button>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">shield_with_heart</span>
+            </header>
+            <div class="flex items-end justify-between gap-space-4">
+              <div class="flex flex-col gap-space-1">
+                <p data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">0.38%</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted tabular-nums">167,518 total errors</p>
+              </div>
+              <svg width="88" height="32" viewBox="0 0 88 32" fill="none" aria-hidden="true" class="shrink-0">
+                <path d="M2 26L14 25L26 26L38 24L50 23L62 20L74 13L86 6" stroke="#B91C1C" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <!-- KPI 3: Known Spend -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-card border border-outline rounded-lg p-space-5 flex flex-col justify-between gap-space-3">
+            <header class="flex items-center justify-between gap-space-2">
+              <div class="flex items-center gap-space-2">
+                <h2 data-design-text-token="card-heading" class="font-card text-card-heading text-text-secondary">Known spend</h2>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" title="One negative cost is excluded pending confirmation, and one service-day is missing." class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">warning</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Partial data</span>
+                </span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-text-muted" aria-hidden="true">account_balance_wallet</span>
+            </header>
+            <div class="flex items-end justify-between gap-space-4">
+              <div class="flex flex-col gap-space-1">
+                <p data-design-text-token="kpi-value" class="font-kpi text-kpi-value text-on-surface tabular-nums">$16,713.25</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">238 of 240 service-days with valid cost</p>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Needs Attention — Signature Operational Intelligence Section -->
+        <section aria-label="Needs attention" class="flex flex-col gap-space-3">
+          <div class="flex flex-wrap items-baseline justify-between gap-space-2">
+            <div class="flex items-baseline gap-space-3">
+              <h2 data-design-text-token="section-heading" class="font-section text-section-heading text-on-surface">Needs attention</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">Changes and data issues worth reviewing.</p>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Rule: ≥ +0.50 pp across two complete 7-day windows</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-4 items-stretch">
+            <!-- Primary Performance Finding -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-8 h-full bg-surface-card border border-outline rounded-lg p-space-5 flex flex-col justify-between gap-space-4">
+              <div class="flex flex-col gap-space-4">
+                <header class="flex flex-wrap items-center justify-between gap-space-2">
+                  <div class="flex items-center gap-space-2">
+                    <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-critical-container text-on-critical-container border border-outline">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Performance regression</span>
+                    </span>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">search</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">ap-southeast-1</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Ranked #1 by pp increase</span>
+                </header>
+
+                <div class="flex flex-col gap-space-1">
+                  <h3 data-design-text-token="section-heading" class="font-section text-section-heading text-on-surface">Search error rate increased significantly.</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-text-secondary">
+                    Weighted error rate rose from 0.84% (Oct 17–23) to 2.70% (Oct 24–30), up 1.85 percentage points. Check the dates with the highest error rates against latency and deployment logs.
+                  </p>
+                </div>
+
+                <!-- Evidence Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-space-3 bg-surface rounded p-space-3 border border-outline">
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Oct 17–23 baseline</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">0.84%</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Oct 24–30 recent</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-critical tabular-nums">2.70% (+1.85 pp)</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Recent volume</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">42,156 / 1,564,182</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Oct 30 p95 latency</span>
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">1,389 ms</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="flex flex-wrap items-center justify-between gap-space-3 pt-space-3 border-t border-outline-subtle">
+                <div class="flex items-center gap-space-2 text-text-muted">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Observations prompt review and do not establish root cause.</span>
+                </div>
+                <div class="flex items-center gap-space-2">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-space-2 px-space-4 py-space-2 rounded bg-primary text-on-primary hover:bg-primary-hover active:bg-primary-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-micro cursor-pointer">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">Investigate search</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Secondary Data Quality Findings -->
+            <article class="lg:col-span-4 h-full bg-surface-card border border-outline rounded-lg p-space-5 flex flex-col justify-between gap-space-4">
+              <div class="flex flex-col gap-space-3">
+                <header class="flex items-center justify-between gap-space-2">
+                  <h3 data-design-text-token="card-heading" class="font-card text-card-heading text-on-surface">Data quality notes</h3>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-space-1 px-space-2 py-0.5 rounded-full bg-warning-container text-on-warning-container border border-outline">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">6 issues</span>
+                  </span>
+                </header>
+
+                <ul class="divide-y divide-outline-subtle">
+                  <li class="py-space-2 flex items-start justify-between gap-space-2">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Conflicting payments-api record</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Oct 19 · Mixed-case row quarantined</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning shrink-0">Quarantined</span>
+                  </li>
+                  <li class="py-space-2 flex items-start justify-between gap-space-2">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Missing web-gateway observation</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Oct 19 · 239 of 240 service-days</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning shrink-0">Gap</span>
+                  </li>
+                  <li class="py-space-2 flex items-start justify-between gap-space-2">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Negative search cost</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Oct 9 · -$130.28 excluded</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning shrink-0">Excluded</span>
+                  </li>
+                  <li class="py-space-2 flex items-start justify-between gap-space-2">
+                    <div class="flex flex-col">
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Missing latency &amp; duplicate (3)</span>
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">Oct 5, 12, 15 · p95 gaps &amp; 1 dup</span>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary shrink-0">Handled</span>
+                  </li>
+                </ul>
+              </div>
+
+              <footer class="pt-space-2 border-t border-outline-subtle">
+                <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-space-2 px-space-3 py-space-2 rounded bg-surface-card text-on-surface border border-outline-strong hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Review data quality</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Performance Trends Chart Section -->
+        <section aria-label="Performance trends" class="bg-surface-card border border-outline rounded-lg p-space-5 flex flex-col gap-space-4">
+          <div class="flex flex-wrap items-center justify-between gap-space-4">
+            <div class="flex flex-col gap-0.5">
+              <h2 data-design-text-token="section-heading" class="font-section text-section-heading text-on-surface">Performance trends</h2>
+              <p id="chart-subtitle" data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">
+                Daily weighted error rate across all services (Oct 1–30, 2026). P95 latency requires selecting a single service.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-space-3">
+              <!-- Segmented Metric Tabs -->
+              <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+                <div role="tablist" aria-label="Chart metrics" class="inline-flex items-center gap-space-1 p-space-1 rounded bg-surface-muted border border-outline">
+                  <button role="tab" id="tab-requests" aria-selected="false" tabindex="-1" onclick="switchMetric(&#39;requests&#39;)" class="px-space-3 py-space-1 rounded-sm text-text-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Requests</span>
+                  </button>
+                  <button role="tab" id="tab-error-rate" aria-selected="true" tabindex="0" onclick="switchMetric(&#39;error-rate&#39;)" class="px-space-3 py-space-1 rounded-sm bg-surface-card text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Error rate</span>
+                  </button>
+                  <button role="tab" id="tab-p95" aria-selected="false" tabindex="-1" disabled title="Select a single service to view daily p95 latency" class="px-space-3 py-space-1 rounded-sm text-text-muted opacity-50 cursor-not-allowed">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">P95 latency</span>
+                  </button>
+                  <button role="tab" id="tab-spend" aria-selected="false" tabindex="-1" onclick="switchMetric(&#39;spend&#39;)" class="px-space-3 py-space-1 rounded-sm text-text-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Spend</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="inline-flex items-center gap-space-1 px-space-3 py-space-2 rounded border border-outline-strong bg-surface-card text-text-secondary hover:text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">table_rows</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">View as table</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SVG Time-Series Chart -->
+          <div class="w-full overflow-x-auto">
+            <svg viewBox="0 0 1120 240" class="w-full min-w-[680px] h-60" role="img" aria-label="Daily weighted error rate from October 1 to October 30, 2026">
+              <!-- Horizontal Gridlines & Y-Axis Labels -->
+              <g class="text-text-muted" font-family="Inter, sans-serif" font-size="11">
+                <line x1="56" y1="20" x2="1096" y2="20" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <text x="48" y="24" text-anchor="end" fill="#64748B">1.00%</text>
+
+                <line x1="56" y1="65" x2="1096" y2="65" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <text x="48" y="69" text-anchor="end" fill="#64748B">0.75%</text>
+
+                <line x1="56" y1="110" x2="1096" y2="110" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <text x="48" y="114" text-anchor="end" fill="#64748B">0.50%</text>
+
+                <line x1="56" y1="155" x2="1096" y2="155" stroke="#E2E8F0" stroke-dasharray="3 3"></line>
+                <text x="48" y="159" text-anchor="end" fill="#64748B">0.25%</text>
+
+                <line x1="56" y1="200" x2="1096" y2="200" stroke="#CBD5E1"></line>
+                <text x="48" y="204" text-anchor="end" fill="#64748B">0.00%</text>
+              </g>
+
+              <!-- Subtle Area Fill -->
+              <path id="chart-area" d="M56 168 L92 166 L128 164 L164 167 L200 165 L236 169 L272 164 L308 166 L344 163 L380 165 L416 162 L452 164 L488 160 L524 163 L560 161 L596 158 L632 155 L668 156 L704 152 L740 148 L776 144 L812 135 L848 122 L884 108 L920 96 L956 84 L992 72 L1028 58 L1064 46 L1096 34 L1096 200 L56 200 Z" fill="#EEF2FF" opacity="0.7"></path>
+
+              <!-- Main Metric Line -->
+              <path id="chart-line" d="M56 168 L92 166 L128 164 L164 167 L200 165 L236 169 L272 164 L308 166 L344 163 L380 165 L416 162 L452 164 L488 160 L524 163 L560 161 L596 158 L632 155 L668 156 L704 152 L740 148 L776 144 L812 135 L848 122 L884 108 L920 96 L956 84 L992 72 L1028 58 L1064 46 L1096 34" fill="none" stroke="#4F46E5" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <!-- Highlighted Latest Observation Point (Oct 30) -->
+              <circle cx="1096" cy="34" r="4.5" fill="#FFFFFF" stroke="#B91C1C" stroke-width="2.25"></circle>
+              <!-- Partial Day Marker (Oct 19 missing web-gateway) -->
+              <circle cx="704" cy="152" r="3.5" fill="#FFFBEB" stroke="#B45309" stroke-width="1.75"></circle>
+
+              <!-- X-Axis Dates -->
+              <g font-family="Inter, sans-serif" font-size="11" fill="#64748B">
+                <text x="56" y="222" text-anchor="start">Oct 1</text>
+                <text x="272" y="222" text-anchor="middle">Oct 7</text>
+                <text x="488" y="222" text-anchor="middle">Oct 13</text>
+                <text x="704" y="222" text-anchor="middle">Oct 19 (partial)</text>
+                <text x="884" y="222" text-anchor="middle">Oct 24</text>
+                <text x="1096" y="222" text-anchor="end">Oct 30</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <!-- Service Breakdown Table -->
+        <section aria-label="Service breakdown" class="bg-surface-card border border-outline rounded-lg overflow-hidden flex flex-col">
+          <header class="px-space-5 py-space-4 border-b border-outline flex items-center justify-between gap-space-4">
+            <div class="flex items-baseline gap-space-3">
+              <h2 data-design-text-token="section-heading" class="font-section text-section-heading text-on-surface">Service breakdown</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-muted">8 services · Sorted by descending errors</span>
+            </div>
+          </header>
+
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface border-b border-outline">
+                <tr>
+                  <th scope="col" class="px-space-4 py-space-3">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Service</span>
+                  </th>
+                  <th scope="col" class="px-space-4 py-space-3">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Region</span>
+                  </th>
+                  <th scope="col" class="px-space-4 py-space-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Requests</span>
+                  </th>
+                  <th scope="col" aria-sort="descending" class="px-space-4 py-space-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Errors ↓</span>
+                  </th>
+                  <th scope="col" class="px-space-4 py-space-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Error rate</span>
+                  </th>
+                  <th scope="col" class="px-space-4 py-space-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">End-date p95</span>
+                  </th>
+                  <th scope="col" class="px-space-4 py-space-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Known spend</span>
+                  </th>
+                  <th scope="col" class="px-space-4 py-space-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Coverage</span>
+                  </th>
+                  <th scope="col" class="px-space-4 py-space-3 text-right">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-text-secondary">Details</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle">
+                <!-- 1. search (flagged regression) -->
+                <tr class="bg-critical-container/30 hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3">
+                    <div class="flex items-center gap-space-2">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">search</span>
+                      <span class="inline-flex items-center px-space-2 py-0.5 rounded-full bg-critical-container text-on-critical-container">
+                        <span data-design-text-token="label-sm" class="font-label text-label-sm">+1.85 pp</span>
+                      </span>
+                    </div>
+                  </td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">ap-southeast-1</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">6,240,180</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">84,210</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-critical font-medium">1.35%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">1,389 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$2,845.10</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-warning">30/30 (29 cost)</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#investigate-search" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Investigate</a>
+                  </td>
+                </tr>
+
+                <!-- 2. payments-api -->
+                <tr class="hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">payments-api</span></td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">us-east-1</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">5,412,650</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">28,410</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">0.52%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">312 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$3,190.40</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">30/30</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#service-payments" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Inspect</a>
+                  </td>
+                </tr>
+
+                <!-- 3. auth-api -->
+                <tr class="hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">auth-api</span></td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">us-east-1</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">8,920,410</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">21,390</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">0.24%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">148 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$2,410.80</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-warning">30/30 (29 p95)</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#service-auth" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Inspect</a>
+                  </td>
+                </tr>
+
+                <!-- 4. notifications -->
+                <tr class="hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">notifications</span></td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">eu-west-1</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">6,180,220</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">12,480</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">0.20%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">194 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$1,890.25</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">30/30</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#service-notifications" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Inspect</a>
+                  </td>
+                </tr>
+
+                <!-- 5. web-gateway -->
+                <tr class="hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">web-gateway</span></td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">us-west-2</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">7,310,440</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">9,820</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">0.13%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">118 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$2,140.60</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-warning">29/30</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#service-web-gateway" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Inspect</a>
+                  </td>
+                </tr>
+
+                <!-- 6. reports -->
+                <tr class="hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">reports</span></td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">eu-west-1</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">3,120,890</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">5,640</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">0.18%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">642 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$1,620.30</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">30/30</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#service-reports" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Inspect</a>
+                  </td>
+                </tr>
+
+                <!-- 7. media-resize -->
+                <tr class="hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">media-resize</span></td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">us-west-2</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">2,890,119</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">3,918</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">0.14%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">485 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$1,495.40</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-warning">30/30 (29 p95)</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#service-media-resize" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Inspect</a>
+                  </td>
+                </tr>
+
+                <!-- 8. ledger -->
+                <tr class="hover:bg-surface transition-colors duration-micro">
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">ledger</span></td>
+                  <td class="px-space-4 py-space-3"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">us-east-1</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">4,154,410</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface font-medium">1,650</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">0.04%</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">165 ms</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-on-surface-card">$1,120.40</span></td>
+                  <td class="px-space-4 py-space-3 text-right tabular-nums"><span data-design-text-token="table-cell" class="font-table text-table-cell text-text-secondary">30/30</span></td>
+                  <td class="px-space-4 py-space-3 text-right">
+                    <a href="#service-ledger" class="font-label text-label-md text-primary hover:text-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">Inspect</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchMetric(metric) {
+      var tabs = ['requests', 'error-rate', 'spend'];
+      var subtitles = {
+        'requests': 'Daily observed request volume across all services (Oct 1–30, 2026).',
+        'error-rate': 'Daily weighted error rate across all services (Oct 1–30, 2026). P95 latency requires selecting a single service.',
+        'spend': 'Daily accepted USD spend across all services (Oct 1–30, 2026). Excludes Oct 9 negative search cost.'
+      };
+      tabs.forEach(function (t) {
+        var el = document.getElementById('tab-' + t);
+        if (!el) return;
+        var active = t === metric;
+        el.setAttribute('aria-selected', active ? 'true' : 'false');
+        el.setAttribute('tabindex', active ? '0' : '-1');
+        if (active) {
+          el.className = 'px-space-3 py-space-1 rounded-sm bg-surface-card text-on-surface border border-outline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer';
+        } else {
+          el.className = 'px-space-3 py-space-1 rounded-sm text-text-secondary hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-micro cursor-pointer';
+        }
+      });
+      var sub = document.getElementById('chart-subtitle');
+      if (sub && subtitles[metric]) sub.textContent = subtitles[metric];
+    }
+  </script>
+
+
+</body></html>

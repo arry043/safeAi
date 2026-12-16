@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.env*
+*.log
+*.pem
+*.key
+*.p12
+.npmrc
+credentials*
+secrets/
+.aws/
+.vercel/
+.netlify/
+.idea/
+.vscode/
+tmp/
+*.tmp
+*.local
+# Retain the supplied original locally. Only data/ belongs in Git.
+/service-usage.json
