@@ -8,11 +8,11 @@ Use one Next.js application with one GET route and a client dashboard. The snaps
 
 Use a supported Node LTS version and record the exact tested version in the README and .nvmrc. Commit package-lock.json. The fresh-checkout command is `npm ci && npm run dev`. No environment variables, database or service accounts are required.
 
-## 2. Implemented through Phase 10
+## 2. Runtime design
 
 The Node route calls `src/lib/server/usage-loader.ts`, guarded by `server-only`. It reads a fixed path relative to the application root. The Webpack production route trace includes data/service-usage.json. Ship that file with the server. GET normalizes parsed JSON and serializes the snapshot directly with Response.json. Reading, parsing, normalization and serialization failures return the same safe 500. Both responses use Cache-Control no-store. The next request rereads the file.
 
-The page and layout remain server components. Dashboard owns the network request, native selector and Reset. An abort signal prevents stale updates. A microtask allows Strict Mode cleanup before fetching. The snapshot guard checks metadata, ordered unique readings and issue structure before storing the result. A failed request offers Retry. Rendering errors use the route error boundary.
+The page and layout remain server components. Dashboard owns the network request, native selector and Reset. An abort signal prevents stale updates. A microtask allows Strict Mode cleanup before fetching. The snapshot guard checks metadata, ordered unique readings and issue structure before storing the result. Client and server reject calendars larger than 100,000 service-days before expanding daily values. A failed request offers Retry. Rendering errors use the route error boundary.
 
 `selectUsage` validates the applied window against metadata, scopes issues independently and calls the shared aggregate functions. Cards, table and notes consume that one result. Unknown selections raise a RangeError. Service changes do not invalidate the snapshot.
 
@@ -28,7 +28,7 @@ The page and layout remain server components. Dashboard owns the network request
 | src/components/Overview.tsx | Cards, coverage and comparison labels |
 | src/components/AttentionQueue.tsx | Ranked findings and unavailable comparisons |
 | src/components/EvidenceDialog.tsx | Native dialog with daily evidence and issue explanations |
-| src/components/UsageChart.tsx | Metric tabs, labeled chart and accessible data alternative |
+| src/components/UsageChart.tsx | Metric tabs and daily table. IntersectionObserver loads TrendPlot.tsx within 200px of the viewport, reserving 272px for the plot |
 | src/components/ServiceTable.tsx | Sort controls and service drill-down |
 | src/lib/normalize.ts | Canonicalization, duplicate detection, conflicts and gaps |
 | src/lib/metrics.ts | Pure aggregation, daily series and coverage |
@@ -145,3 +145,7 @@ Export maps duplicates to duplicate_removed and resolved conflicts to conflict_q
 Use synthetic inputs for edge cases and a separate fixture regression for the actual file. Validate a production build and direct API request after deployment. Keep the raw snapshot bundled with the server using a static JSON import or verified file tracing. Deploy as a server-capable Next.js app. Static HTML export alone cannot serve this design's runtime route.
 
 If the feed grows beyond a small snapshot, move filtering and aggregation behind the same API boundary. Preserve the pure metric functions and test fixtures. First priority with more time is confirming ambiguous records and credits with the data owner.
+
+## Release checks
+
+Playwright starts the production build on a dedicated loopback port. Browser workflows and axe checks live under tests/e2e. Vitest only discovers .test.ts and .test.tsx files. CI runs lint, type checks, Vitest, build and Chromium. See the [QA report](QA_REPORT.md).

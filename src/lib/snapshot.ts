@@ -1,4 +1,4 @@
-import { isIsoDate } from "./dates";
+import { MAX_SERVICE_DAYS, dayCount, isIsoDate } from "./dates";
 import { usdToCents } from "./money";
 import type { Snapshot } from "./types";
 
@@ -24,6 +24,7 @@ export function isSnapshot(value: unknown): value is Snapshot {
   if (!Array.isArray(services) || !services.length || new Set(services).size !== services.length
     || !services.every(s => typeof s === "string" && s && s.trim().toLowerCase() === s)
     || !isIsoDate(from) || !isIsoDate(to) || from > to || !Array.isArray(rows)
+    || dayCount({ from, to }) * services.length > MAX_SERVICE_DAYS
     || !count(rawCount) || rawCount < rows.length || acceptedCount !== rows.length
     || !Array.isArray(issues)) return false;
 

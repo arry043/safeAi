@@ -20,3 +20,8 @@ export function rate(n: number | null) {
   if (n === null) return "—";
   return n > 0 && n < 0.01 ? "<0.01%" : percent.format(n) + "%";
 }
+
+export function pointChange(n: number) {
+  if (n !== 0 && Math.abs(n) < 0.01) return (n > 0 ? "Increase" : "Decrease") + " under 0.01";
+  return (n > 0 ? "+" : "") + n.toFixed(2);
+}

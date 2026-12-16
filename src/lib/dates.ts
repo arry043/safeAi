@@ -1,5 +1,7 @@
 import type { DateRange } from "./types";
 
+// Bound expansion of an untrusted date span before allocating missing-day issues.
+export const MAX_SERVICE_DAYS = 100_000;
 const DAY_MS = 86_400_000;
 
 export function isIsoDate(value: unknown): value is string {

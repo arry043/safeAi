@@ -2,7 +2,7 @@ import type { Investigate } from "./EvidenceDialog";
 import type { Issue } from "@/lib/types";
 import { issueTitles } from "@/lib/snapshot";
 import { TrendingUp } from "lucide-react";
-import { count, date, period, rate } from "@/lib/formatting";
+import { pointChange, count, date, period, rate } from "@/lib/formatting";
 import { THRESHOLD_PP, type Comparison, type Trends } from "@/lib/trends";
 
 export function Reason({ result }: { result: Trends["unavailable"][number] }) {
@@ -28,8 +28,7 @@ export function Weekly({ comparison: c }: { comparison: Comparison }) {
           {rate(c.previous.errorRate)} → {rate(c.recent.errorRate)}
         </strong>
         <strong className={c.status === "flagged" ? "increase" : ""}>
-          {c.change > 0 ? "+" : ""}
-          {c.change.toFixed(2)} percentage points
+          {pointChange(c.change)} percentage points
         </strong>
       </div>
       <div className="weeks">

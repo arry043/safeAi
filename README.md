@@ -1,79 +1,82 @@
 # Pulse
 
-Know what needs your attention. Pulse is a dashboard for operations teams reviewing a historical snapshot of service usage.
+A service operations dashboard for reviewing traffic, reliability, infrastructure spending and data quality across eight services.
 
 ## Run locally
 
-Use Node.js 22.23.3 and npm 10.9.9 (tested). With nvm, run `nvm use` first. No credentials or environment variables are required.
+Tested with Node.js 22.23.3 (see `.nvmrc`) and npm 10.9.9. No environment variables or accounts are required.
 
 ```sh
+git clone https://github.com/arry043/safeAi.git
+cd safeAi
 npm ci && npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000).
+Open [Pulse](http://localhost:3000) or inspect the [usage API](http://localhost:3000/api/usage). Choose **Investigate search** to compare the last two weeks and inspect daily measurements.
 
-## Dashboard
+![Pulse overview with service filters, three metrics and the Attention Queue](docs/screenshots/overview.png)
 
-Pulse covers the assignment core and optional features through Phase 10. Start with **Needs attention** below the three metrics. Open **Investigate search** to inspect the two weekly periods and daily evidence. Select any service name in the sortable breakdown for its own history. Close the drawer with Escape or Close.
+[Investigation drawer](docs/screenshots/investigation.png) · [Mobile layout](docs/screenshots/mobile.png)
 
-Assure’s evidence-backed inspections and WAWM’s shared inbox inspired the Attention Queue. Each finding keeps the readings and data limitations close to the decision.
+## What I built
 
-### Filter and investigate
+Pulse loads a fixed October 2026 snapshot through an API. Filter by service, keyword and inclusive dates to update requests, weighted error rate and known spend. The Attention Queue separates automatic deterioration alerts from data quality issues. Inspect the source evidence, switch trend metrics or use the daily table, sort services, share a filtered URL or download accepted rows as CSV.
 
-- The selector intersects a trimmed, case-insensitive service search. Try `API` to show auth-api and payments-api.
-- From and Through include both endpoints. Apply commits valid edits. Cancel restores the displayed dates. Last 7 days and Last 14 days end on the final snapshot date. Full period keeps name filters. Reset clears all filters and restores the error-rate chart.
-- The chart and daily table use the same calendar. Switch among weighted error rate, requests, known spend and daily P95. P95 requires one effective service. Unknown days leave gaps. Amber points identify partial totals.
-- Expand Data notes to inspect original values, rejected readings and handling decisions. View all data notes retains your filters while showing the entire snapshot.
+## Main finding
 
-### Share and export
+**Search** went from 13,495 errors in 1,605,568 requests on October 17–23 (0.84%) to 42,156 in 1,564,182 on October 24–30 (2.70%). The increase was **1.85 percentage points** using unrounded rates. October 30 P95 reached **1,389 ms**. Errors more than tripled while traffic fell slightly. Compare the high-error days with latency and deployment logs before drawing conclusions about cause.
 
-Share copies the current view, with manual selection if clipboard access fails. The link works for people who can reach the same server. Example [search spend for the final week](http://localhost:3000/?service=search&from=2026-10-24&to=2026-10-30&metric=cost).
+## Data quality decisions
 
-The URL accepts `service`, paired ISO dates `from` and `to`, search text `q` and `metric` (rate, requests, cost or p95). Defaults are omitted. The first occurrence wins for repeated keys. Invalid values produce an explanation and safe defaults. Keep sensitive text out of searches because queries appear in browser history and shared links.
+The API preserves evidence for six issues. The original file stays unchanged.
 
-Export CSV downloads accepted service-days ordered by date and service. The eight columns are `date,service,region,requests,errors,p95_ms,cost_usd,flags`. USD has two decimal places. Unknown measurements are blank. Flags use a pipe separator. No records are generated for missing days. Text resembling spreadsheet formulas is prefixed with an apostrophe.
+| Observation | Treatment | Reason |
+|---|---|---|
+| Duplicate payments-api on Oct 12 | Count 92,895 requests once | All seven fields match |
+| Conflicting identity on Oct 19 | Keep canonical payments-api (95,398), quarantine Payments-API (588,035) | A case-insensitive collision cannot establish a different owner |
+| Missing web-gateway on Oct 19 | Leave a gap | No evidence supports reassigning the conflicting row |
+| Two missing P95 values | Keep traffic and cost, return null latency | Other measurements remain usable |
+| Search cost of −$130.28 | Preserve the amount in evidence, omit it from spend | Credit semantics are unknown |
 
-## Usage API
+## Metric definitions
+
+- **Requests** sum accepted counts. **Error rate** is 100 × total errors / total requests, unavailable without traffic.
+- **Known spend** sums usable USD amounts in integer cents. The snapshot has 44,229,319 requests, 167,518 errors (0.38%) and $16,713.25 in known spend.
+- **Coverage** counts observed service-days against services × inclusive UTC days (239/240). Availability counts usable measures against that same denominator (238 costs, 237 latencies). Missing values remain distinct from zero.
+- **End-date P95** uses that service’s reading on the exact final date. Daily percentiles cannot reconstruct the combined request distribution.
+- **Deterioration** compares the final two seven-day calendar windows. Each requires all seven observations and positive total traffic. A rise of at least 0.50 percentage points triggers review. This is a triage policy. Web-gateway lacks October 19.
+
+## Architecture and API
+
+Next.js App Router reads the JSON server-side. TypeScript normalization produces a small snapshot that the browser fetches once. Local filters feed shared pure calculations for the cards, tables, evidence and a lazily loaded Recharts plot. [Architecture](docs/ARCHITECTURE.md) · [Data audit](docs/DATA_AUDIT.md)
 
 ```sh
 curl -i http://localhost:3000/api/usage
 ```
 
-The read-only endpoint returns one JSON object. `meta` contains inclusive UTC bounds, canonical services and raw and accepted counts. `rows` contains accepted service-days. `issues` explains exclusions and gaps with one-based source positions and relevant evidence. See the [contract](docs/ARCHITECTURE.md) and [source audit](docs/DATA_AUDIT.md).
+`GET /api/usage` returns HTTP 200 JSON with `meta` (from, to, services, rawCount, acceptedCount), `rows` ordered by date and service, and `issues` with source positions and relevant evidence. Load failures return HTTP 500 with `{"error":{"code":"DATA_UNAVAILABLE","message":"Usage data is unavailable."}}`. Both responses use `Cache-Control: no-store`.
 
-The Node server reads the local file per request. Failed loads return HTTP 500 with code `DATA_UNAVAILABLE`. Retry makes a fresh request. The dashboard retains a successful response until reload. Filtering never sends another request.
+## Testing
 
-## Reading the results
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
+```
 
-The illustrative review rule compares the final 14 selected calendar days in two seven-day windows. Each day needs one accepted observation and each week needs positive traffic. Recent weighted error rate minus previous weighted error rate gives the change in percentage points. An increase of at least **0.50 points** before rounding earns a review. This is a demonstration threshold.
+`npm run check` combines the first four steps. Only browser tests require Playwright binaries (add `--with-deps` on Linux). They start the production build on port 3177. [QA evidence](docs/QA_REPORT.md) covers 153 Vitest tests and 15 browser tests per engine, including axe scans.
 
-For October 17–30, search rises from 0.84% to 2.70% (+1.85 points using full precision). Web-gateway lacks October 19, so its comparison is unavailable. The readings cannot identify a cause.
+## Inspiration and trade-offs
 
-- Of 241 raw observations, one duplicate copy and one conflicting label are excluded. The canonical payments entry remains. A missing gateway day leaves 239 of 240 service-days observed.
-- The weighted error rate is 100 × total errors / total requests. Here 167,518 errors across 44,229,319 requests give 0.38%. Zero requests leave the rate unavailable.
-- Known spend sums valid integer cents and excludes a possible credit. The total is $16,713.25 across 238 usable costs. Fractional cents are flagged for review.
-- Missing measurements remain null. Recorded zeros count. Coverage uses all expected service-days. Daily p95 is available only for one service, and the end-date value requires a reading on that exact day.
+Assure’s evidence-backed inspection workflow and WAWM’s shared inbox inspired the Attention Queue. Each finding opens its supporting readings. One chart with metric controls keeps the finding prominent. Local filtering works well for 239 rows. Larger datasets would need server-side aggregation and paginated evidence.
 
-## Project guide
+## What I would change with more time
 
-- `src/app/` contains the Next.js App Router shell, loading state, icon and global Tailwind CSS styles.
-- `src/components/` holds React layout and card components. See the [design system](docs/DESIGN_SYSTEM.md) for Geist and Lucide usage. Recharts renders the daily series.
-- `data/service-usage.json` is the unchanged snapshot, outside public assets.
-- `tests/` contains Vitest checks for snapshot integrity, UTC dates, normalization, metrics real-data regressions, the API, selection, trends, formatting, sorting, URL restoration, CSV export and dashboard interactions. Run `npm test` for the full suite.
+I would confirm the source rules for billing credits and conflicting service identities, then encode those decisions in the importer.
 
-| npm command | Purpose |
-| --- | --- |
-| npm run dev | Start Next.js development with Webpack |
-| npm run build | Build for production with Webpack |
-| npm run start | Serve the production build |
-| npm run lint | Run ESLint |
-| npm run typecheck | Check strict TypeScript without emitting files |
-| npm test | Run Vitest once |
-| npm run test:watch | Watch tests during development |
-| npm run check | Run lint, type checking, tests and build in order |
+## Coding agent usage
 
-For production review, run `npm run build && npm run start`. To repeat the calendar checks, run `TZ=UTC npm test`, `TZ=Asia/Kolkata npm test` and `TZ=America/Los_Angeles npm test`.
-
-## Limitations
-
-This historical snapshot assumes one region per service. Confirm the negative search charge and the disputed payments label with the data owner. A useful next improvement is a source-provided service identifier and explicit credit field so these decisions can be tested against an authoritative contract. Comprehensive QA and publication remain in the [plan](docs/IMPLEMENTATION.md).
+I directed Codex to implement the core dashboard, stretch goals and evidence workflow, with explicit criteria for ambiguous data and verification. Codex wrote substantial application and test code, checked the calculations independently against the original JSON and corrected small-change formatting and response validation during browser and code review.

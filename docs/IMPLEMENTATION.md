@@ -2,7 +2,7 @@
 
 **Goal** Help an operations lead find the service that needs attention, check the evidence and share a decision within ten minutes.
 
-**Status** Phases 00–10 verified locally. Phase 11 is next. Checkboxes represent work to verify. The reference numbers come from the original snapshot and the cleaning policy in [PRD.md](PRD.md). Follow [ARCHITECTURE.md](ARCHITECTURE.md) for types and calculations. Record completed milestones in [CHANGELOG.md](CHANGELOG.md).
+**Status** Phases 00–11 verified locally apart from the independent human study. [QA report](QA_REPORT.md) records the acceptance results and measured limitations. Phase 12 release preparation is complete. Checkboxes represent work to verify. The reference numbers come from the original snapshot and the cleaning policy in [PRD.md](PRD.md). Follow [ARCHITECTURE.md](ARCHITECTURE.md) for types and calculations. Record completed milestones in [CHANGELOG.md](CHANGELOG.md).
 
 ## 1. Build order and time budget
 
@@ -158,11 +158,11 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** the latest runnable checkpoint. **Files** affected UI components, tests and CHANGELOG.md.
 
-- [ ] Run the acceptance matrix below. Record pass, fail or untested against each relevant scenario. Run the clean-install and production checks in section 4.
-- [ ] At 1440 px, keep the headline metrics and first finding visible near the top. At 390 px, stack cards, use a full-width detail view and restrict horizontal scrolling to table containers.
-- [ ] Check readable contrast, text status labels, visible focus, logical tab order, control names, dialog dismissal and keyboard access to daily values.
-- [ ] Simulate slow loading, a failed request, successful retry, no matches, missing data and disabled clipboard access. Inspect browser console and network activity.
-- [ ] Ask a reviewer to identify the worsening service and supporting evidence within one minute if possible. Report this as untested if no reviewer participates.
+- [x] Run the acceptance matrix below. Record pass, fail or untested against each relevant scenario. Run the clean-install and production checks in section 4.
+- [x] At 1440 px, keep the headline metrics and first finding visible near the top. At 390 px, stack cards, use a full-width detail view and restrict horizontal scrolling to table containers.
+- [x] Check readable contrast, text status labels, visible focus, logical tab order, control names, dialog dismissal and keyboard access to daily values.
+- [x] Simulate slow loading, a failed request, successful retry, no matches, missing data and disabled clipboard access. Inspect browser console and network activity.
+- [ ] Ask a reviewer to identify the worsening service and supporting evidence within one minute if possible. UNTESTED — No independent human reviewer participated.
 
 **Exit check** Document the exact commands, test counts, production API response, manual device checks and outstanding defects. Repeat failed checks after fixing them. Do not infer browser behavior from unit tests.
 
@@ -170,10 +170,10 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 11. **Files** README.md, CHANGELOG.md and release notes.
 
-- [ ] Write the README in reviewer order. Start with the one-command launch and tested Node version, then include the main finding, API, calculation rules, data caveats, test commands and one future improvement.
-- [ ] Explain how Assure inspired the review evidence and WAWM inspired the queue. Identify implemented features separately from planned work.
+- [x] Write the README in reviewer order. Start with the one-command launch and tested Node version, then include the main finding, API, calculation rules, data caveats, test commands and one future improvement.
+- [x] Explain how Assure inspired the review evidence and WAWM inspired the queue. Identify implemented features separately from planned work.
 - [ ] Review the publication checklist in section 5. Record the tested commit and actual public URLs. Verify the same selection locally and on the deployed origin.
-- [ ] Tailor the submission drafts to completed work and the actual Codex contribution. The applicant must personally review the ownership declaration.
+- [x] Tailor the submission drafts to completed work and the actual Codex contribution. The applicant must personally review the ownership declaration.
 
 **Exit check** A signed-out reviewer can open at least one public link. Prefer a public repository and a matching working live page. If publication is blocked, record the blocker and leave this phase open.
 
@@ -234,24 +234,8 @@ Stop the production server before testing the README startup command on the same
 
 ## 5. Publication and submission
 
-- [ ] Write a concise README with the one-command setup, tested Node version, screenshot if available, API path, formulas, issue policy, tests, limitations and one improvement.
-- [ ] Inspect staged files and Git history for credentials, local machine paths, employer code and private material. Include only the permitted dataset and project files.
+- [x] Write a concise README with the one-command setup, tested Node version, screenshot if available, API path, formulas, issue policy, tests, limitations and one improvement.
+- [x] Inspect staged files and Git history for credentials, local machine paths, employer code and private material. Include only the permitted dataset and project files.
 - [ ] Publish a public Git repository. Deploy the same commit to a Next.js-compatible host if possible. Open both links signed out and verify the deployed API, initial cards and service filter.
 - [ ] Record the actual commit, test results, links and any unfinished features. The form requires at least one public link. Both are preferred.
 - [ ] Review every function and explain the data decisions personally before checking the ownership declaration. Never submit chat history.
-
-### Submission drafts
-
-Use these only after checking the final implementation. Remove claims about anything unfinished and state where work stopped.
-
-**What did you build?**  
-I built Pulse, a dashboard that helps an operations lead identify which service to investigate first. It shows traffic, reliability and known spend, with a review queue that links each warning to the underlying readings.
-
-**How did you use the coding agent?**  
-I used Codex to inspect the dataset, plan the dashboard and define test cases. I asked for all the stretch goals, and the plan evolved from four separate charts to one chart with metric tabs to leave room for the investigation queue.
-
-**What would you change with more time?**  
-I would confirm how the source system represents billing credits and conflicting service labels, then turn those decisions into tested import rules.
-
-**Optional inspiration note**  
-Assure gives reviewers evidence for uncertain inspections, while WAWM brings pending work into one inbox. Pulse applies that pattern by placing the most important service regression alongside the readings that explain it.

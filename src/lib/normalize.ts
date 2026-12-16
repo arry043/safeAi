@@ -1,4 +1,4 @@
-import { calendar, dayCount, isIsoDate } from "./dates";
+import { MAX_SERVICE_DAYS, calendar, dayCount, isIsoDate } from "./dates";
 import { usdToCents } from "./money";
 import { SERVICES, type DateRange, type Issue, type RawEvidence, type Snapshot, type Usage } from "./types";
 
@@ -11,8 +11,6 @@ type Candidate = {
 };
 
 const fields = ["date", "service", "region", "requests", "errors", "p95_ms", "cost_usd"] as const;
-// Bound expansion of an untrusted date span before allocating missing-day issues.
-const MAX_SERVICE_DAYS = 100_000;
 const MAX_FIELD_DEPTH = 32;
 
 export class DataUnavailableError extends Error {

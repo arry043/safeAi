@@ -23,3 +23,15 @@ tmp/
 *.local
 # Retain the supplied original locally. Only data/ belongs in Git.
 /service-usage.json
+playwright-report/
+test-results/
+blob-report/
+*.csv
+trace*.zip
+# Local references and superseded captures
+/docs/DESIGN.md
+/docs/SKILL.md
+/docs/design/operations_overview.html
+/docs/screenshots/1440.png
+/docs/screenshots/390.png
+/docs/screenshots/768.png

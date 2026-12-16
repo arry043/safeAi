@@ -1,6 +1,6 @@
 # Pulse dataset audit · 16 December 2026
 
-The supplied [snapshot](https://hiring.safeai.global/datasets/service-usage.json) arrived as `service-usage.json`. The review copy is [data/service-usage.json](../data/service-usage.json). Both contain 31,344 bytes with SHA-256 `b819e48538d09905f4a7a8b7c9cafab2da390ae0dc642480c698ec87220412c3`.
+The supplied snapshot arrived as `service-usage.json`. The review copy is [data/service-usage.json](../data/service-usage.json). Both contain 31,344 bytes with SHA-256 `b819e48538d09905f4a7a8b7c9cafab2da390ae0dc642480c698ec87220412c3`.
 
 An independent read-only Python check parsed the original as a valid JSON array of 241 objects. All 30 calendar dates from October 1 through 30, 2026 occur. There are no missing or extra fields, unexpected types, invalid dates, empty identifiers or non-finite numbers.
 
@@ -62,3 +62,5 @@ The normalizer reproduced the six findings above, including the separate attribu
 A separate Python calculation used the audited source positions and decimal USD arithmetic. All accepted rows, issue categories and positions, eight service totals, 30 daily totals and both search windows matched. Search spend was $791.39 for October 17–23 and $782.03 for October 24–30.
 
 Final SHA-256 matches the original exactly, `b819e48538d09905f4a7a8b7c9cafab2da390ae0dc642480c698ec87220412c3`. A byte comparison also passed. Confirm the possible credit, conflicting identity and single-region assumption with the data owner.
+
+See [release verification](QA_REPORT.md) for independent checks and current limitations.

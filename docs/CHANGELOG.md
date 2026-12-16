@@ -1,6 +1,13 @@
 # Pulse | Changelog
 
-This log records completed work. Planned features and unchecked tasks live in [IMPLEMENTATION.md](IMPLEMENTATION.md). Verification is local. Publication remains pending.
+This log records completed work. Planned features and unchecked tasks live in [IMPLEMENTATION.md](IMPLEMENTATION.md). See the [verification report](QA_REPORT.md) for measured results.
+
+## 2026-12-16 · v1.0.0 release candidate · Phases 11–12
+
+- Prepared the read-only operations dashboard for review. Filter traffic, weighted errors and known spend, inspect weekly regressions and data issues, share a view or export accepted rows.
+- Verified duplicate removal, identity quarantine, missing readings and excluded costs against the unchanged dataset. The canonical spelling policy and credit handling remain assumptions to validate with source owners.
+- Corrected tiny weekly changes displayed as zero and bounded response calendars. Deferred the chart library to reduce mobile startup transfer.
+- Added browser regression tests, axe scanning, Chromium CI, production screenshots and reviewer documentation. Verified a clean install, 153 Vitest cases, 45 cross-engine executions and 36 reconciled downloads. Physical devices and independent human usability remain untested.
 
 ## 2026-12-16 · Phases 06–10 · Investigation and sharing
 
@@ -40,7 +47,7 @@ This log records completed work. Planned features and unchecked tasks live in [I
 - Used the Next.js Core Web Vitals plugin directly with React Hooks and TypeScript rules for ESLint 10 compatibility. Switched development and build to Webpack after a Turbopack worker socket error.
 - Passed npm ci, npm run lint, npm run typecheck, npm test (two tests), npm run build and npm run check. npm audit found zero vulnerabilities. npm listed three transitive optional packages as extraneous after clean installation.
 - Verified `npm ci && npm run dev` on port 3000 and `npm run start -- --port 3101` on the production build. Both served HTTP 200 at /. The production raw data URL returned 404.
-- Inspected Chromium at 320, 390, 768, 1024, 1280, 1440 and 1920px. No page overflow, failed asset requests, hydration or console errors. Verified the skip link, visible focus and local Geist loading. [Screenshots](screenshots/) cover phone, tablet and desktop.
+- Inspected Chromium at 320, 390, 768, 1024, 1280, 1440 and 1920px. No page overflow, failed asset requests, hydration or console errors. Verified the skip link, visible focus and local Geist loading. The original phone, tablet and desktop captures were superseded by the [release screenshots](screenshots/).
 - Next work starts with normalization and evidence. API, metrics, dashboard interactions, deployment and publication remain outstanding.
 
 ## Initial planning history

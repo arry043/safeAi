@@ -81,7 +81,7 @@ Copy link restores the selected service, dates, search and chart metric on reloa
 
 ## 5. Data quality decisions
 
-Source is the [provided snapshot](https://hiring.safeai.global/datasets/service-usage.json). Keep the original 241 rows unchanged.
+Source is the [provided snapshot](../data/service-usage.json). Keep the original 241 rows unchanged.
 
 | Date in October | Observed issue | Treatment |
 | --- | --- | --- |
@@ -101,3 +101,5 @@ No account system, database, external AI calls, live monitoring, notification de
 ## 7. Release criteria
 
 All core and stretch IDs must pass the checks in IMPLEMENTATION.md for the intended release. Verify each bonus separately. If the hour ends early, report unfinished IDs explicitly. A reviewer should be able to run the app, reproduce the figures, inspect the assumptions and understand one proposed improvement. Aim to provide both a public repository and working deployment. The form accepts either.
+
+See [release verification](QA_REPORT.md) for independent checks and current limitations.
