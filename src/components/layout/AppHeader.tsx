@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Layers } from "lucide-react";
+import { ChartLine, TrendingUp, LayoutDashboard, ListChecks, Table2 } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
 
 export function AppHeader() {
@@ -10,11 +10,29 @@ export function AppHeader() {
           <Image src="/icon.svg" alt="" width={32} height={32} unoptimized />
           <span className="brand">Pulse</span>
           <span className="context">Operations</span>
-          <span className="badge ml-auto">
-            <Layers size={15} aria-hidden="true" />
-            Preview
-          </span>
         </div>
+        <nav aria-label="Dashboard">
+          <a href="#content">
+            <LayoutDashboard aria-hidden />
+            Overview
+          </a>
+          <a href="#attention">
+            <TrendingUp aria-hidden />
+            Needs attention
+          </a>
+          <a href="#trends">
+            <ChartLine aria-hidden />
+            Trends
+          </a>
+          <a href="#breakdown">
+            <Table2 aria-hidden />
+            Services
+          </a>
+          <a href="#notes">
+            <ListChecks aria-hidden />
+            Data notes
+          </a>
+        </nav>
       </PageContainer>
     </header>
   );

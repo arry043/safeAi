@@ -1,18 +1,13 @@
 import { Card } from "@/components/ui/Card";
 
-function Skeleton() {
-  return <div className="skeleton" aria-hidden="true" />;
-}
-
 export default function Loading() {
-  return (
-    <div className="dashboard">
-      <p role="status">Loading service overview…</p>
-      <Skeleton />
-      <div className="metrics">
-        {[1, 2, 3].map((slot) => <Card key={slot}><Skeleton /></Card>)}
-      </div>
-      <Skeleton />
+  return <div className="dashboard">
+    <p className="sr-only" role="status">Loading service overview…</p>
+    <div aria-busy="true" className="skeleton intro" />
+    <div className="metrics" aria-hidden="true">
+      {[1,2,3].map(n => <Card key={n}><div className="skeleton" /></Card>)}
     </div>
-  );
+    <div className="skeleton rows" />
+    <div className="skeleton notes" />
+  </div>;
 }

@@ -1,6 +1,27 @@
 # Pulse | Changelog
 
-This log records completed work. Planned features and unchecked tasks live in [IMPLEMENTATION.md](IMPLEMENTATION.md). No application release has been verified.
+This log records completed work. Planned features and unchecked tasks live in [IMPLEMENTATION.md](IMPLEMENTATION.md). Verification is local. Publication remains pending.
+
+## 2026-12-16 · Phases 06–10 · Investigation and sharing
+
+- Added inclusive UTC date inputs with draft validation and clamped presets. Service search intersects the selector. Missing observations and unmatched names have distinct recovery actions.
+- Compared the final two seven-day windows for each service. Require positive traffic and one reading per day. Exact comparison at 0.50 percentage points flags search (+1.85 points). Web-gateway lacks October 19.
+- Added the Attention Queue, grouped quality findings, native evidence drawers and full-dataset report. Service and daily evidence preserve the dashboard filters.
+- Built one responsive Recharts visualization with four metrics, a daily table, visible gaps and partial values. Added keyboard sortable service columns, stable ties and nulls last.
+- Added validated history state, clipboard sharing with manual fallback and spreadsheet-safe CSV downloads. The exported week for search has seven rows, 1,564,182 requests, 42,156 errors and $782.03 in accepted costs.
+- Verified clean startup, ESLint, strict TypeScript, production build, npm run check and both HTTP servers. All 151 tests passed in UTC, Asia/Kolkata and America/Los_Angeles. npm audit found zero vulnerabilities. No project dependency changes during these five phases.
+- Ran temporary Chromium journeys in development and production at 320, 360, 390, 768, 1024, 1280, 1440 and 1920px. Verified keyboard, touch, URL restoration, Retry and one fetch per normal load. Parsed 32 downloaded CSVs per environment independently against the snapshot.
+- Enlarged the data notes scope control after an axe target-size finding. Repeat scans on the overview, investigation, sharing and daily data with expanded notes at 320px and 1440px found no violations under the selected rules. These checks do not establish full accessibility compliance.
+- The negative charge, disputed service identity and single-region assumption remain open. Physical devices, assistive technology, broader browser coverage and release work remain pending. The original dataset checksum is unchanged.
+
+## 2026-12-16 · Phases 04 and 05 · API and operations dashboard
+
+- Added GET /api/usage with a traced server-only file read, normalization, uncached JSON and safe DATA_UNAVAILABLE failures. Contract tests cover evidence, exclusions, invalid input, serialization and recovery.
+- Replaced the preview with a validated snapshot, local service selection and Reset, three KPI cards, an error-ranked table and expandable quality notes. Loading, empty and retry states keep missing data distinct from zero.
+- Added testing-library and jsdom for component tests. All 90 tests passed in UTC, Asia/Kolkata and America/Los_Angeles. Verified clean startup, lint, type checking, production build, npm run check and zero audit findings.
+- Development and production returned identical data. Unsupported mutations returned 405. Independent decimal calculations matched the API-derived metrics and all eight displayed service rows. The dataset digest is unchanged.
+- Verified Chromium at widths 320, 360, 390, 768, 1024, 1280, 1440 and 1920. Fixed overflow from visually hidden cell text. Checked keyboard focus, touch, every service, Reset, disclosure and one initial fetch. Intercepted a 500 at 390px and verified successful Retry.
+- The possible credit and service attribution still need confirmation. Physical devices and assistive technologies have not been tested. Phase 06 adds date and search filters.
 
 ## 2026-12-16 · Phases 02 and 03 · Local verification
 
@@ -22,7 +43,7 @@ This log records completed work. Planned features and unchecked tasks live in [I
 - Inspected Chromium at 320, 390, 768, 1024, 1280, 1440 and 1920px. No page overflow, failed asset requests, hydration or console errors. Verified the skip link, visible focus and local Geist loading. [Screenshots](screenshots/) cover phone, tablet and desktop.
 - Next work starts with normalization and evidence. API, metrics, dashboard interactions, deployment and publication remain outstanding.
 
-## Unreleased
+## Initial planning history
 
 ### Added
 
@@ -45,7 +66,7 @@ This log records completed work. Planned features and unchecked tasks live in [I
 
 ### Verification status
 
-The figures above are reference calculations. The proposed Next.js application, automated suite, production build, public repository and live deployment remain unverified. No submission has been made.
+At planning time these figures were reference calculations. See the dated entries above for subsequent verification.
 
 ## Maintaining this log
 

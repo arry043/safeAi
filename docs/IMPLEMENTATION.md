@@ -2,7 +2,7 @@
 
 **Goal** Help an operations lead find the service that needs attention, check the evidence and share a decision within ten minutes.
 
-**Status** Phases 00–03 verified locally. Phase 04 is next. Checkboxes represent work to verify. The reference numbers come from the original snapshot and the cleaning policy in [PRD.md](PRD.md). Follow [ARCHITECTURE.md](ARCHITECTURE.md) for types and calculations. Record completed milestones in [CHANGELOG.md](CHANGELOG.md).
+**Status** Phases 00–10 verified locally. Phase 11 is next. Checkboxes represent work to verify. The reference numbers come from the original snapshot and the cleaning policy in [PRD.md](PRD.md). Follow [ARCHITECTURE.md](ARCHITECTURE.md) for types and calculations. Record completed milestones in [CHANGELOG.md](CHANGELOG.md).
 
 ## 1. Build order and time budget
 
@@ -77,10 +77,10 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 02–03. **Files** src/app/api/usage/route.ts and tests/usage-api.test.ts.
 
-- [ ] Load the local snapshot server-side through a bundled import or verified file tracing. Reuse the normalizer. Keep the request handler small.
-- [ ] Return HTTP 200 JSON with meta, rows and issues. Include bounds, canonical services, rawCount and acceptedCount. Restrict evidence to expected dataset fields.
-- [ ] Handle loader and structural failures with HTTP 500 and the DATA_UNAVAILABLE response defined in the architecture. Exclude stack traces and paths.
-- [ ] Exercise both responses with a test loader or mock. Keep the original JSON intact. Check the actual endpoint with curl.
+- [x] Load the local snapshot server-side through a bundled import or verified file tracing. Reuse the normalizer. Keep the request handler small.
+- [x] Return HTTP 200 JSON with meta, rows and issues. Include bounds, canonical services, rawCount and acceptedCount. Restrict evidence to expected dataset fields.
+- [x] Handle loader and structural failures with HTTP 500 and the DATA_UNAVAILABLE response defined in the architecture. Exclude stack traces and paths.
+- [x] Exercise both responses with a test loader or mock. Keep the original JSON intact. Check the actual endpoint with curl.
 
 **Exit check** A direct GET returns eight services and 239 rows. The October 9 search row has null cost and its issue retains −$130.28. A simulated failure returns the documented safe error.
 
@@ -88,11 +88,11 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 04. **Files** Dashboard.tsx, Filters.tsx, Overview.tsx, ServiceTable.tsx under src/components and src/lib/selection.ts.
 
-- [ ] Fetch the snapshot on initial load. Show a loading indicator, an error message and a working Retry action. Reuse loaded data for local filtering.
-- [ ] Display the latest observation date, All services, eight canonical choices and Reset. Use one selected dataset for every visible result.
-- [ ] Render Total requests with coverage, Error rate with error count, and Known spend with excluded or missing cost count. Add a brief explanation of weighting and partial totals.
-- [ ] Build a semantic table with service, region, requests, errors, rate, end-date p95, known spend and days observed. Default to descending error count. Show an em dash for unavailable values.
-- [ ] Keep a simple data notes section accessible even before the evidence drawer exists. Verify the full flow and save a runnable checkpoint.
+- [x] Fetch the snapshot on initial load. Show a loading indicator, an error message and a working Retry action. Reuse loaded data for local filtering.
+- [x] Display the latest observation date, All services, eight canonical choices and Reset. Use one selected dataset for every visible result.
+- [x] Render Total requests with coverage, Error rate with error count, and Known spend with excluded or missing cost count. Add a brief explanation of weighting and partial totals.
+- [x] Build a semantic table with service, region, requests, errors, rate, end-date p95, known spend and days observed. Default to descending error count. Show an em dash for unavailable values.
+- [x] Keep a simple data notes section accessible even before the evidence drawer exists. Verify the full flow and save a runnable checkpoint.
 
 **Exit check** Select search, verify that only its totals and row remain, then reset to eight rows and Phase 03 totals. Confirm switching services makes no new API request. The assignment core is demonstrable here.
 
@@ -100,11 +100,11 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 05. **Files** Filters.tsx, src/lib/selection.ts and tests/selection.test.ts.
 
-- [ ] Add labeled From and Through date inputs plus Last 7 days, Last 14 days and Full period. Anchor presets to the snapshot end. Include both endpoints.
-- [ ] Keep draft dates separate from the last valid selection. Explain reversed, incomplete or out-of-bounds dates inline. Clearly label the results still displayed.
-- [ ] Trim search text, match names case-insensitively and intersect with the dropdown. Keep all dropdown options available. Provide clear-search and reset-all actions.
-- [ ] Filter issues by service and date independently of accepted rows. Distinguish no matching names from a known service with missing readings. Preserve relevant quality notes.
-- [ ] Test inclusive dates, conflicting filters, missing days and reset. Reuse these helpers for future chart, queue and export work.
+- [x] Add labeled From and Through date inputs plus Last 7 days, Last 14 days and Full period. Anchor presets to the snapshot end. Include both endpoints.
+- [x] Keep draft dates separate from the last valid selection. Explain reversed, incomplete or out-of-bounds dates inline. Clearly label the results still displayed.
+- [x] Trim search text, match names case-insensitively and intersect with the dropdown. Keep all dropdown options available. Provide clear-search and reset-all actions.
+- [x] Filter issues by service and date independently of accepted rows. Distinguish no matching names from a known service with missing readings. Preserve relevant quality notes.
+- [x] Test inclusive dates, conflicting filters, missing days and reset. Reuse these helpers for future chart, queue and export work.
 
 **Exit check** “ API ” matches only auth-api and payments-api. Ledger plus “auth” returns no match. Web-gateway on Oct 19 shows a missing reading. Search on Oct 30 shows 276,439 requests and 9,911 errors.
 
@@ -112,11 +112,11 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 03 and 06. **Files** src/lib/metrics.ts, AttentionQueue.tsx and tests/trends.test.ts.
 
-- [ ] For each selected service, take the final 14 selected calendar days. Split them into consecutive seven-day windows. Require every date once per service and positive request totals in both weeks.
-- [ ] Compute the recent weighted rate minus the previous weighted rate in percentage points. Apply a named inclusive 0.50-point demo threshold before rounding. Sort descending by change, then service name.
-- [ ] Return explicit reasons for unavailable comparisons. Distinguish insufficient evidence from a completed comparison below threshold.
-- [ ] Show the top finding above the chart with both date ranges, rates, error volume and an investigation suggestion. Use an inline explanation until Phase 08. Avoid claiming a root cause.
-- [ ] Test the 0.499 and 0.500 boundaries, 13 days, a missing internal day, zero traffic and a declining rate.
+- [x] For each selected service, take the final 14 selected calendar days. Split them into consecutive seven-day windows. Require every date once per service and positive request totals in both weeks.
+- [x] Compute the recent weighted rate minus the previous weighted rate in percentage points. Apply a named inclusive 0.50-point demo threshold before rounding. Sort descending by change, then service name.
+- [x] Return explicit reasons for unavailable comparisons. Distinguish insufficient evidence from a completed comparison below threshold.
+- [x] Show the top finding above the chart with both date ranges, rates, error volume and an investigation suggestion. Use an inline explanation until Phase 08. Avoid claiming a root cause.
+- [x] Test the 0.499 and 0.500 boundaries, 13 days, a missing internal day, zero traffic and a declining rate.
 
 **Exit check** Oct 17–30 flags search at 0.84% → 2.70%, up 1.85 percentage points using unrounded rates. The latest week has 42,156 errors across 1,564,182 requests. Web-gateway is ineligible. All stretch features are demonstrable here.
 
@@ -124,10 +124,10 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 07. **Files** AttentionQueue.tsx, EvidenceDialog.tsx and the data notes view.
 
-- [ ] Separate service regressions from data-quality issues. Rank performance findings first. Group repeated quality issues and expose their individual dates and source rows.
-- [ ] Open a native dialog from a finding or service row. Show the selected service, region, affected dates, coverage, weekly numbers, daily rate and latency evidence, and a suggested next check.
-- [ ] For quality issues show the original value, what was retained or excluded and how it changed the result. Include a full-snapshot report clearly distinguished from filtered findings.
-- [ ] Preserve filters, label the dialog, move focus inside, support Escape and Close, and restore focus to the trigger. Keep it usable at phone width.
+- [x] Separate service regressions from data-quality issues. Rank performance findings first. Group repeated quality issues and expose their individual dates and source rows.
+- [x] Open a native dialog from a finding or service row. Show the selected service, region, affected dates, coverage, weekly numbers, daily rate and latency evidence, and a suggested next check.
+- [x] For quality issues show the original value, what was retained or excluded and how it changed the result. Include a full-snapshot report clearly distinguished from filtered findings.
+- [x] Preserve filters, label the dialog, move focus inside, support Escape and Close, and restore focus to the trigger. Keep it usable at phone width.
 
 **Exit check** Open Investigate search using the keyboard. Find the Oct 30 p95 of 1,389 ms and close without losing context. Inspect the October 19 conflict and missing gateway reading separately. This is the Assure and WAWM-inspired workflow.
 
@@ -135,10 +135,10 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 06 and 08. **Files** UsageChart.tsx, ServiceTable.tsx and daily series tests.
 
-- [ ] Use one responsive Recharts chart with error rate, requests, known spend and daily p95 tabs. Enable p95 only for a single service and explain the restriction. Fall back to error rate when selection expands.
-- [ ] Label dates, axes and units. Show exact values on hover or focus. Keep gaps visible, mark partially observed days and handle a single day with a visible point.
-- [ ] Provide a daily data table with the same values for keyboard and screen-reader users. Link each service row to the existing evidence dialog.
-- [ ] Add header buttons with accessible sort state. Sort numbers numerically, keep nulls last in both directions and use deterministic tie-breaking.
+- [x] Use one responsive Recharts chart with error rate, requests, known spend and daily p95 tabs. Enable p95 only for a single service and explain the restriction. Fall back to error rate when selection expands.
+- [x] Label dates, axes and units. Show exact values on hover or focus. Keep gaps visible, mark partially observed days and handle a single day with a visible point.
+- [x] Provide a daily data table with the same values for keyboard and screen-reader users. Link each service row to the existing evidence dialog.
+- [x] Add header buttons with accessible sort state. Sort numbers numerically, keep nulls last in both directions and use deterministic tie-breaking.
 
 **Exit check** View media-resize around Oct 5. The latency line breaks while requests remain available. Compare chart values with the daily table. Check ascending and descending sorts, then return to All services.
 
@@ -146,11 +146,11 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 **Depends on** 06 and 09. **Files** src/lib/selection.ts, src/lib/export.ts, Dashboard.tsx and tests/export.test.ts.
 
-- [ ] Parse and serialize service, from, to, q and metric. Validate bounds, allowed metrics and service names. Restore valid state on reload and browser navigation. Explain invalid inputs and use safe defaults.
-- [ ] Synchronize only valid filter changes without a reload. Copy the current URL on demand. Offer a selectable link if clipboard access fails.
-- [ ] Export filtered accepted rows in stable date and service order using date, service, region, requests, errors, p95_ms, cost_usd and flags. Leave nulls blank. Exclude quarantined records and point users to Data notes.
-- [ ] Quote CSV fields correctly, escape embedded quotes and guard text cells against spreadsheet formula prefixes. Revoke temporary object URLs after download. Disable export when empty.
-- [ ] Test URL round trips, malformed dates, incompatible p95 views, commas, quotes, line breaks, empty cells and formula-like text.
+- [x] Parse and serialize service, from, to, q and metric. Validate bounds, allowed metrics and service names. Restore valid state on reload and browser navigation. Explain invalid inputs and use safe defaults.
+- [x] Synchronize only valid filter changes without a reload. Copy the current URL on demand. Offer a selectable link if clipboard access fails.
+- [x] Export filtered accepted rows in stable date and service order using date, service, region, requests, errors, p95_ms, cost_usd and flags. Leave nulls blank. Exclude quarantined records and point users to Data notes.
+- [x] Quote CSV fields correctly, escape embedded quotes and guard text cells against spreadsheet formula prefixes. Revoke temporary object URLs after download. Disable export when empty.
+- [x] Test URL round trips, malformed dates, incompatible p95 views, commas, quotes, line breaks, empty cells and formula-like text.
 
 **Exit check** Copy the search-only Oct 24–30 link into a new tab. Confirm identical totals and metric. Inspect the downloaded CSV for seven data rows plus a header. Confirm Oct 9 cost exports blank with an explanatory flag.
 

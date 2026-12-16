@@ -1,6 +1,6 @@
 # Pulse | Technical architecture
 
-**Target design** Next.js App Router, TypeScript, Tailwind CSS, Recharts and Vitest. This is a proposed implementation for the [product requirements](PRD.md). The earlier Node.js scratch prototype is separate. It is not a second server to maintain.
+**Implementation** Next.js App Router, TypeScript, Tailwind CSS, Recharts and Vitest. See the [product requirements](PRD.md).
 
 ## 1. Decisions
 
@@ -8,7 +8,15 @@ Use one Next.js application with one GET route and a client dashboard. The snaps
 
 Use a supported Node LTS version and record the exact tested version in the README and .nvmrc. Commit package-lock.json. The fresh-checkout command is `npm ci && npm run dev`. No environment variables, database or service accounts are required.
 
-## 2. Proposed structure
+## 2. Implemented through Phase 10
+
+The Node route calls `src/lib/server/usage-loader.ts`, guarded by `server-only`. It reads a fixed path relative to the application root. The Webpack production route trace includes data/service-usage.json. Ship that file with the server. GET normalizes parsed JSON and serializes the snapshot directly with Response.json. Reading, parsing, normalization and serialization failures return the same safe 500. Both responses use Cache-Control no-store. The next request rereads the file.
+
+The page and layout remain server components. Dashboard owns the network request, native selector and Reset. An abort signal prevents stale updates. A microtask allows Strict Mode cleanup before fetching. The snapshot guard checks metadata, ordered unique readings and issue structure before storing the result. A failed request offers Retry. Rendering errors use the route error boundary.
+
+`selectUsage` validates the applied window against metadata, scopes issues independently and calls the shared aggregate functions. Cards, table and notes consume that one result. Unknown selections raise a RangeError. Service changes do not invalidate the snapshot.
+
+### Structure
 
 | Path | Responsibility |
 | --- | --- |
@@ -23,8 +31,13 @@ Use a supported Node LTS version and record the exact tested version in the READ
 | src/components/UsageChart.tsx | Metric tabs, labeled chart and accessible data alternative |
 | src/components/ServiceTable.tsx | Sort controls and service drill-down |
 | src/lib/normalize.ts | Canonicalization, duplicate detection, conflicts and gaps |
-| src/lib/metrics.ts | Pure aggregation, daily series, coverage and trends |
-| src/lib/selection.ts | Parse, validate, filter and serialize URL state |
+| src/lib/metrics.ts | Pure aggregation, daily series and coverage |
+| src/lib/selection.ts | Validate date drafts and intersect service filters |
+| src/lib/trends.ts | Calendar eligibility and exact threshold comparison |
+| src/lib/presentation.ts | Chart metrics, partial points and raw-value sorting |
+| src/lib/params.ts | Parse and serialize applied URL state |
+| src/components/ViewActions.tsx | Clipboard, fallback and download dialogs |
+| src/components/DailyDataTable.tsx | Shared chart and investigation evidence |
 | src/lib/export.ts | CSV serialization from the same filtered rows |
 | tests/*.test.ts | Small fixtures, snapshot regression and API contract tests |
 
@@ -112,13 +125,20 @@ The dashboard retains the snapshot, valid filter state, sort order and open deta
 - End-date p95 uses only the exact selected end date for that service. Never average daily percentiles. Multi-service charts fall back to error rate when p95 becomes unavailable.
 - For a selected end date D, compare D−13 through D−7 with D−6 through D. All 14 days must be inside the selection, present once per service and each week must have positive total requests. Compute recent rate minus prior rate in percentage points. Apply the 0.50 cutoff before rounding. Sort descending with service name as tie-breaker.
 - Round only for display. The observed search delta is 2.6950828 − 0.8405125 = 1.8545703 points. Subtracting rounded labels would give 1.86 instead of 1.85.
-- Replace query state without reloading. Restore on navigation. Serialize the current valid selection only. The drawer changes no filters.
+- The dashboard mounts filter state after successful snapshot validation. Draft dates stay separate. Presets clamp to the available period. Invalid drafts never affect the URL, analytics or export.
+- The first occurrence of each query key wins. Invalid dates fall back as a pair, unknown services fall back to the full catalog, and invalid or incompatible metrics fall back to rate. URLSearchParams encodes trimmed search text. Omit defaults and discard unrelated keys. Next.js integrates native history updates. Search replaces the current entry, intentional changes push new entries, and popstate restores state without fetching.
+- A performance or service investigation stores its kind and service identifier. A quality investigation references an immutable issue. The dialog derives daily evidence from the current view or full snapshot and closes on applied filter changes.
+- The trend engine cross-multiplies the integer counts with BigInt for exact threshold and ranking comparisons. Only ordinary numeric results reach the UI. Missing latency or cost does not invalidate a traffic comparison.
 
 ## 6. UI and export boundaries
 
 Use native labels, buttons and a dialog with an accessible name. Focus the dialog on open, support Escape and restore the trigger on close. Announce result counts without announcing every chart element. Chart gaps use null values with interpolation disabled. Use text alongside color.
 
+Recharts and the daily table consume buildDailySeries. The line is linear with gaps for nulls. Valid cost counts qualify partial daily spend. Sorting reads raw values with nulls last in both directions and canonical service names breaking ties. Display order never changes exported order.
+
 CSV headers are date, service, region, requests, errors, p95_ms, cost_usd and flags. Use fixed column order, conventional CSV quoting, escaped quotes, blank nulls and ISO dates. Guard text cells against spreadsheet formula prefixes. Include only accepted rows and flag related issues. Build a local Blob and revoke the object URL after download.
+
+Export maps duplicates to duplicate_removed and resolved conflicts to conflict_quarantined. Field and name flags use invalid_cost, missing_latency and normalized_service. Distinct flags sort alphabetically and join with a pipe. Accepted rows are sorted by ISO date and service. Empty cells preserve nulls. CRLF separates records. Double quotes are doubled inside quoted fields. Text starting with =, +, - or @ after optional whitespace, controls or formatting characters receives a leading apostrophe. Numeric cells retain their original meaning.
 
 ## 7. Verification and evolution
 
