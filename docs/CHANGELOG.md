@@ -2,6 +2,11 @@
 
 This log records completed work. Planned features and unchecked tasks live in [IMPLEMENTATION.md](IMPLEMENTATION.md). See the [verification report](QA_REPORT.md) for measured results.
 
+## 2026-12-17 · v1.0.0 · Publication
+
+- Published the [dashboard](https://pulse-ops-dashboard-nine.vercel.app) and [usage API](https://pulse-ops-dashboard-nine.vercel.app/api/usage) on Vercel Hobby.
+- Verified public access, the snapshot totals, search investigation, filters, trends, sorting, sharing and CSV downloads at desktop and phone widths. Added the verified links to the README.
+
 ## 2026-12-16 · v1.0.0 release candidate · Phases 11–12
 
 - Prepared the read-only operations dashboard for review. Filter traffic, weighted errors and known spend, inspect weekly regressions and data issues, share a view or export accepted rows.

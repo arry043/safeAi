@@ -154,3 +154,11 @@ Before deferral, a single mobile run scored 89 with 286,458 B of scripts and 3,2
 Clean installation, reviewer startup, lint, strict type checks, tests, production build and browser checks passed. Both npm audits returned zero vulnerabilities. Major upgrades for TypeScript and Node types were left outside this release. Pattern review of indexed files and reachable history found no credential matches. The raw file was absent from client bundles. Prior reference materials remain in existing Git history.
 
 No known P0/P1 blocker for this snapshot. This is a read-only dashboard. Credit semantics and conflicting identities still need source-owner confirmation. See the [implementation record](IMPLEMENTATION.md) for publication and applicant review.
+
+## Public release checks · 17 December 2026
+
+The [application commit](https://github.com/arry043/safeAi/commit/e7601f43e1cb0d76c6f8196b2e0aa08192910a35) passed [GitHub Actions](https://github.com/arry043/safeAi/actions/runs/49871674746) and clean-clone verification. Vercel built the tracked tree from the repository root with npm ci and npm run build. Deployment metadata matched that commit. The subsequent release notes and links change only documentation.
+
+Signed-out Chromium at 1440px and 390px reached the [production dashboard](https://pulse-ops-dashboard-nine.vercel.app) and [usage API](https://pulse-ops-dashboard-nine.vercel.app/api/usage) over HTTPS with HTTP 200. The API returned 239 accepted observations, eight services and six issues. Requests, errors, weighted rate and known spend matched the reconciliation table.
+
+Service and date filters, keyword search, queue evidence, chart changes, sorting and share links worked. The [seven-day search view](https://pulse-ops-dashboard-nine.vercel.app/?service=search&from=2026-10-24&to=2026-10-30&metric=rate) and downloaded seven-row CSV matched 1,564,182 requests, 42,156 errors and $782.03. Neither viewport showed page overflow or unexpected browser errors. GitHub rendered the README and overview image without login.

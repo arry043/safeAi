@@ -2,6 +2,8 @@
 
 A service operations dashboard for reviewing traffic, reliability, infrastructure spending and data quality across eight services.
 
+[Live demo](https://pulse-ops-dashboard-nine.vercel.app) · [GitHub repository](https://github.com/arry043/safeAi) · [Production API](https://pulse-ops-dashboard-nine.vercel.app/api/usage)
+
 ## Run locally
 
 Tested with Node.js 22.23.3 (see `.nvmrc`) and npm 10.9.9. No environment variables or accounts are required.

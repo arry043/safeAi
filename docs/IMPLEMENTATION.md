@@ -2,7 +2,7 @@
 
 **Goal** Help an operations lead find the service that needs attention, check the evidence and share a decision within ten minutes.
 
-**Status** Phases 00–11 verified locally apart from the independent human study. [QA report](QA_REPORT.md) records the acceptance results and measured limitations. Phase 12 release preparation is complete. Checkboxes represent work to verify. The reference numbers come from the original snapshot and the cleaning policy in [PRD.md](PRD.md). Follow [ARCHITECTURE.md](ARCHITECTURE.md) for types and calculations. Record completed milestones in [CHANGELOG.md](CHANGELOG.md).
+**Status** Phases 00–11 verified locally apart from the independent human study. [QA report](QA_REPORT.md) records the acceptance results and measured limitations. Phase 12 publication is complete. [GitHub](https://github.com/arry043/safeAi) and the [live dashboard](https://pulse-ops-dashboard-nine.vercel.app) were verified signed out. Applicant review remains open. Checkboxes represent work to verify. The reference numbers come from the original snapshot and the cleaning policy in [PRD.md](PRD.md). Follow [ARCHITECTURE.md](ARCHITECTURE.md) for types and calculations. Record completed milestones in [CHANGELOG.md](CHANGELOG.md).
 
 ## 1. Build order and time budget
 
@@ -172,7 +172,7 @@ The complete plan covers C1–C3, S1–S4 and B1–B4. The assignment suggests a
 
 - [x] Write the README in reviewer order. Start with the one-command launch and tested Node version, then include the main finding, API, calculation rules, data caveats, test commands and one future improvement.
 - [x] Explain how Assure inspired the review evidence and WAWM inspired the queue. Identify implemented features separately from planned work.
-- [ ] Review the publication checklist in section 5. Record the tested commit and actual public URLs. Verify the same selection locally and on the deployed origin.
+- [x] Review the publication checklist in section 5. Record the tested commit and actual public URLs. Verify the same selection locally and on the deployed origin.
 - [x] Tailor the submission drafts to completed work and the actual Codex contribution. The applicant must personally review the ownership declaration.
 
 **Exit check** A signed-out reviewer can open at least one public link. Prefer a public repository and a matching working live page. If publication is blocked, record the blocker and leave this phase open.
@@ -236,6 +236,6 @@ Stop the production server before testing the README startup command on the same
 
 - [x] Write a concise README with the one-command setup, tested Node version, screenshot if available, API path, formulas, issue policy, tests, limitations and one improvement.
 - [x] Inspect staged files and Git history for credentials, local machine paths, employer code and private material. Include only the permitted dataset and project files.
-- [ ] Publish a public Git repository. Deploy the same commit to a Next.js-compatible host if possible. Open both links signed out and verify the deployed API, initial cards and service filter.
-- [ ] Record the actual commit, test results, links and any unfinished features. The form requires at least one public link. Both are preferred.
+- [x] Publish a public Git repository. Deploy the same commit to a Next.js-compatible host if possible. Open both links signed out and verify the deployed API, initial cards and service filter.
+- [x] Record the actual commit, test results, links and any unfinished features. The form requires at least one public link. Both are preferred.
 - [ ] Review every function and explain the data decisions personally before checking the ownership declaration. Never submit chat history.
